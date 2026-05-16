@@ -181,9 +181,27 @@ body.is-mobile .ss h3 { font-size: 9px; margin-bottom: 2px; }
 body.is-mobile .spanel h2 { font-size: 14px; margin-bottom: 5px; padding-bottom: 5px; }
 body.is-mobile .m-close-shop { display: block; }
 
-#settings-menu { position: fixed; inset: 0; background: rgba(0,0,0,.95); display: none; align-items: center; justify-content: center; z-index: 250; flex-direction: column; gap: 20px; cursor: auto; }
+#settings-menu { position: fixed; inset: 0; background: rgba(0,0,0,.95); display: none; align-items: center; justify-content: center; z-index: 250; flex-direction: column; gap: 20px; cursor: auto; padding: 20px; overflow-y: auto; }
 #settings-menu h2 { color: #fc0; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid #fc0; padding-bottom: 10px; }
+#settings-menu h3 { color: #fc0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
 #settings-menu.open { display: flex; }
+
+/* Panel de bindings */
+#bind-panel { background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 6px; padding: 16px; max-width: 720px; width: 100%; }
+.bind-tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #222; padding-bottom: 8px; }
+.bind-tab { background: #1a1a1a; border: 1px solid #2a2a2a; color: #888; padding: 6px 14px; cursor: pointer; font-family: inherit; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.bind-tab.active { background: #fc0; color: #000; border-color: #fc0; }
+.bind-grid { display: grid; grid-template-columns: 1fr 110px 110px; gap: 6px 10px; align-items: center; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.bind-row { display: contents; }
+.bind-label { color: #ccc; font-size: 11px; padding: 4px 0; }
+.bind-btn { background: #1a1a1a; border: 1px solid #2a2a2a; color: #fc0; padding: 6px 10px; font-family: inherit; font-size: 10px; cursor: pointer; min-width: 100px; text-align: center; letter-spacing: 1px; }
+.bind-btn:hover { background: #fc0; color: #000; }
+.bind-btn.listening { background: #f00; color: #fff; border-color: #f00; animation: bl 0.6s infinite; }
+.bind-btn.disabled { opacity: 0.3; cursor: not-allowed; }
+.bind-actions { display: flex; gap: 10px; margin-top: 14px; justify-content: center; flex-wrap: wrap; }
+.bind-hint { color: #888; font-size: 10px; text-align: center; margin-top: 6px; }
+.gp-section h3 { color: #5af; }
+.bind-status { color: #0f0; font-size: 11px; text-align: center; margin-top: 4px; min-height: 14px; }
  
 /* Toast no-bloqueante (reemplazo de alert) */
 #toast-host { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9000; display: flex; flex-direction: column; gap: 6px; pointer-events: none; max-width: 90%; }
@@ -226,7 +244,7 @@ body.is-mobile .m-close-shop { display: block; }
     </div>
     
     <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num" id="cr1">1000</div></div>
-    <div class="p-slots" id="pslots1"><div class="slot on" id="sl1a">1 · CUCHILLO</div><div class="slot" id="sl1b">2 · —</div><div class="slot" id="sl1c">3 · FLASH</div><div class="slot" id="sl1d">4 · HUMO</div></div>
+    <div class="p-slots" id="pslots1"><div class="slot on" id="sl1a">1 · CUCHILLO</div><div class="slot" id="sl1b">2 · —</div><div class="slot" id="sl1c">3 · —</div><div class="slot" id="sl1d">4 · FLASH</div><div class="slot" id="sl1e">5 · HUMO</div><div class="slot" id="sl1f">6 · MINA</div></div>
     <div class="reload-ind" id="ri1">RECARGANDO...</div><div class="killfeed" id="kf1"></div><div class="interact-prompt" id="int1"></div><div class="hit-ind" id="hi1">✖</div><div class="dmg-vig" id="dv1"></div>
     <div class="round-banner"><div class="rb-main" id="rbm1"></div><div class="rb-sub" id="rbs1"></div><div class="rb-hint" id="rbh1"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr1">RONDA 1</div><div class="rt-kills" id="rtk1"></div></div><div class="gp-ind" id="gpi1"></div>
@@ -258,7 +276,7 @@ body.is-mobile .m-close-shop { display: block; }
       <div class="hud-r"><div class="wep-name" id="wname2">CUCHILLO</div><div class="ammo-big" id="ammo2">∞</div><div class="ammo-small" id="ammosm2"></div></div>
     </div>
     <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num" id="cr2">1000</div></div>
-    <div class="p-slots"><div class="slot on" id="sl2a">1 · CUCHILLO</div><div class="slot" id="sl2b">2 · —</div><div class="slot" id="sl2c">3 · FLASH</div><div class="slot" id="sl2d">4 · HUMO</div></div>
+    <div class="p-slots"><div class="slot on" id="sl2a">1 · CUCHILLO</div><div class="slot" id="sl2b">2 · —</div><div class="slot" id="sl2c">3 · —</div><div class="slot" id="sl2d">4 · FLASH</div><div class="slot" id="sl2e">5 · HUMO</div><div class="slot" id="sl2f">6 · MINA</div></div>
     <div class="reload-ind" id="ri2">RECARGANDO...</div><div class="killfeed" id="kf2"></div><div class="interact-prompt" id="int2"></div><div class="hit-ind" id="hi2">✖</div><div class="dmg-vig" id="dv2"></div>
     <div class="round-banner"><div class="rb-main" id="rbm2"></div><div class="rb-sub" id="rbs2"></div><div class="rb-hint" id="rbh2"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr2">RONDA 1</div><div class="rt-kills" id="rtk2"></div></div><div class="gp-ind connected" id="gpi2">🎮 Sin mando</div>
@@ -326,6 +344,49 @@ body.is-mobile .m-close-shop { display: block; }
     <label style="font-size: 14px; margin-bottom: 10px;">Sensibilidad Cámara Táctil: <span id="sens-val" style="color:#fff; font-weight:bold;">5</span></label>
     <input type="range" id="sens-slider" min="1" max="20" value="5" style="width:80%; max-width:300px;">
   </div>
+  
+  <div id="bind-panel">
+      <div class="bind-tabs">
+          <button class="bind-tab active" data-tab="kb">⌨ Teclado/Ratón</button>
+          <button class="bind-tab" data-tab="gp">🎮 Mando</button>
+          <button class="bind-tab" data-tab="gen">⚙ General</button>
+      </div>
+      <div id="bind-tab-kb">
+          <h3>Acciones</h3>
+          <div class="bind-grid" id="bind-grid-kb"></div>
+      </div>
+      <div id="bind-tab-gp" style="display:none">
+          <h3 style="color:#5af">Botones del Mando</h3>
+          <div class="bind-grid" id="bind-grid-gp"></div>
+          <div class="bind-hint">Pulsa en un botón y luego presiona el mando para reasignar. Stick L = mover · Stick R = mirar.</div>
+      </div>
+      <div id="bind-tab-gen" style="display:none">
+          <h3 style="color:#5af">General</h3>
+          <div style="display:flex; flex-direction:column; gap:10px; padding: 6px 0;">
+              <label style="color:#ccc; font-size:11px; display:flex; align-items:center; gap:10px;">
+                  <input type="checkbox" id="cb-gp-enabled" checked> Mando activado para Jugador 1
+              </label>
+              <label style="color:#ccc; font-size:11px;">
+                  Sensibilidad mando (mirar X): <span id="gpx-val" style="color:#fff">8</span>
+                  <input type="range" id="gpx-slider" min="1" max="30" value="8" style="width:100%; max-width:300px;">
+              </label>
+              <label style="color:#ccc; font-size:11px;">
+                  Sensibilidad mando (mirar Y): <span id="gpy-val" style="color:#fff">5</span>
+                  <input type="range" id="gpy-slider" min="1" max="20" value="5" style="width:100%; max-width:300px;">
+              </label>
+              <label style="color:#ccc; font-size:11px;">
+                  Zona muerta sticks: <span id="gpdz-val" style="color:#fff">18</span>%
+                  <input type="range" id="gpdz-slider" min="0" max="40" value="18" style="width:100%; max-width:300px;">
+              </label>
+          </div>
+      </div>
+      <div class="bind-status" id="bind-status">&nbsp;</div>
+      <div class="bind-actions">
+          <button class="menu-btn" id="bind-reset" style="min-width:auto; padding: 8px 18px; font-size:11px;">RESTAURAR DEFECTOS</button>
+          <button class="menu-btn" id="bind-save" style="min-width:auto; padding: 8px 18px; font-size:11px;">GUARDAR</button>
+      </div>
+  </div>
+  
   <button id="close-settings" style="background:#140f00;border:1px solid #fc0;color:#fc0;padding:12px 36px;font-size:14px;letter-spacing:2px;cursor:pointer;margin-top:10px;">CERRAR</button>
 </div>
 
@@ -364,7 +425,31 @@ const PH = 1.7, PR = 0.28, ER = 0.35, MAX_ROUNDS = 10;
 let locked = false;
 let gameActive = false;
 let splitActive = false;
-let BIND_P1 = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', crouch: 'ControlLeft', reload: 'KeyR', w1: 'Digit1', w2: 'Digit2', w3: 'Digit3', w4: 'Digit4', shop: 'KeyB', shoot: 'Mouse0', aim: 'Mouse2', interact: 'KeyE', score: 'Tab' };
+let BIND_P1 = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', crouch: 'ControlLeft', reload: 'KeyR', w1: 'Digit1', w2: 'Digit2', w3: 'Digit3', w4: 'Digit4', w5: 'Digit5', w6: 'Digit6', shop: 'KeyB', shoot: 'Mouse0', aim: 'Mouse2', interact: 'KeyE', score: 'Tab', placeMine: 'KeyG' };
+
+// Bindings de mando (índices estándar Xbox/PS) — preconfigurados, reasignables
+// Botones: A=0, B=1, X=2, Y=3, LB=4, RB=5, LT=6, RT=7, Back=8, Start=9, LS=10, RS=11, Up=12, Down=13, Left=14, Right=15
+let BIND_GP = {
+    shoot: 7,        // RT
+    aim: 6,          // LT (mantener)
+    jump: 0,         // A
+    crouch: 1,       // B
+    reload: 2,       // X
+    interact: 3,     // Y
+    sprint: 10,      // LS click
+    shop: 8,         // Back/Select
+    placeMine: 4,    // LB
+    w1: 14,          // D-pad Left  (cuchillo)
+    w2: 12,          // D-pad Up    (arma 1)
+    w3: 15,          // D-pad Right (bazooka)
+    w4: 13,          // D-pad Down  (flash)
+    w5: 5,           // RB          (humo)
+    w6: 9            // Start       (mina)
+};
+let GP_DEADZONE = 0.18;
+let GP_LOOK_X = 0.085;
+let GP_LOOK_Y = 0.055;
+let gamepadEnabled = true;
 
 let app, auth, db, user, appId;
 let playerDocId = null; // ID único real de la sesión (Soluciona bugs en Canvas)
@@ -459,11 +544,12 @@ const WDATA = {
   shotgun:   { name: 'ESCOPETA', type: 'ranged', dmgChest: 20, dmgHead: 40, dmgLegs: 10, firerate: 850, range: 16, ammoKey: 'shotgun', auto: false, spread: .06, pellets: 5, ammoPerShot: 5 },
   rifle:     { name: 'FUSIL',    type: 'ranged', dmgChest: 40, dmgHead: 100, dmgLegs: 25, firerate: 130, range: 80, ammoKey: 'rifle', auto: true, spread: .004 },
   sniper:    { name: 'SNIPER',   type: 'ranged', dmgChest: 150, dmgHead: 300, dmgLegs: 80, firerate: 1500, range: 200, ammoKey: 'sniper', auto: false, spread: .0001 },
+  bazooka:   { name: 'BAZOOKA',  type: 'rocket', firerate: 1800, range: 120, ammoKey: 'bazooka', auto: false, splashDmg: 180, splashRadius: 5.5, rocketSpeed: 42 },
   flashbang: { name: 'FLASHBANG', type: 'throwable', id: 'flashbang' },
   smoke:     { name: 'HUMO', type: 'throwable', id: 'smoke' }
 };
-const MAX_AMMO = { pistol: 12, smg: 20, shotgun: 15, rifle: 30, sniper: 5 };
-const RELOAD_MS = { pistol: 1500, smg: 1800, shotgun: 2200, rifle: 2500, sniper: 3000 };
+const MAX_AMMO = { pistol: 12, smg: 20, shotgun: 15, rifle: 30, sniper: 5, bazooka: 3 };
+const RELOAD_MS = { pistol: 1500, smg: 1800, shotgun: 2200, rifle: 2500, sniper: 3000, bazooka: 3500 };
 
 const SHOP_DATA = [
   { id: 'pistol', name: 'Pistola', type: 'weapon', price: 200, stats: '25/75/15 daño\n12 balas' },
@@ -471,10 +557,14 @@ const SHOP_DATA = [
   { id: 'shotgun', name: 'Escopeta', type: 'weapon', price: 600, stats: 'Daño en área\n15 balas' },
   { id: 'rifle', name: 'Fusil', type: 'weapon', price: 1000, stats: '40/100/25 daño\n30 balas' },
   { id: 'sniper', name: 'Sniper', type: 'weapon', price: 2000, stats: 'Letal\n5 balas' },
+  { id: 'bazooka', name: 'Bazooka', type: 'weapon', price: 3000, slot: 2, stats: 'Cohete + área\n3 cohetes\nSlot 3' },
   { id: 'armor50', name: 'Chaleco', type: 'armor', price: 500, bonus: 50, stats: '+50 armadura' },
+  { id: 'armor100', name: 'Chaleco Pesado', type: 'armor', price: 1000, bonus: 100, stats: '+100 armadura\n+25 vida máx' },
   { id: 'flashbang', name: 'Flash', type: 'grenade', price: 500, stats: 'Ciega 1.5s' },
   { id: 'smoke', name: 'Humo', type: 'grenade', price: 500, stats: 'Bloquea visión 10s' },
-  { id: 'energy', name: 'Energética', type: 'consumable', price: 500, stats: 'Doble Sprint' }
+  { id: 'mine', name: 'Mina', type: 'mine', price: 1000, stats: 'La pisas, explota\nÁrea 3.5m' },
+  { id: 'energy', name: 'Energética', type: 'consumable', price: 500, stats: 'Doble Sprint' },
+  { id: 'kangaroo', name: 'Canguro', type: 'jumpboost', price: 800, stats: 'Salto x2.0' }
 ];
 
 const texLoader = new THREE.TextureLoader(); texLoader.crossOrigin = "Anonymous";
@@ -502,6 +592,14 @@ const r1 = new THREE.WebGLRenderer({ canvas: document.getElementById('c1'), anti
 r1.setPixelRatio(prLimited); r1.shadowMap.enabled = !isMobile; r1.shadowMap.type = THREE.PCFSoftShadowMap; r1.autoClear = false; 
 const r2 = new THREE.WebGLRenderer({ canvas: document.getElementById('c2'), antialias: false }); 
 r2.setPixelRatio(prLimited); r2.shadowMap.enabled = !isMobile; r2.shadowMap.type = THREE.PCFSoftShadowMap; r2.autoClear = false; 
+
+// Limitar el filtrado anisotrópico al mínimo (1) para evitar el "filtrado anisotrópico intenso" no deseado.
+// En three.js 0.128 esto se aplica a cada textura individualmente, pero algunos drivers usan un anisotropy alto por defecto.
+// Patch the TextureLoader to set anisotropy = 1 on every load.
+const _origTexLoad = THREE.TextureLoader.prototype.load;
+THREE.TextureLoader.prototype.load = function(url, onLoad, onProgress, onError) {
+    return _origTexLoad.call(this, url, function(tex){ tex.anisotropy = 1; if (onLoad) onLoad(tex); }, onProgress, onError);
+};
 
 let composer1 = null, composer2 = null;
 
@@ -604,6 +702,179 @@ function spawnThrowable(pos, quat, type, owner) {
     activeThrowables.push({ mesh: mesh, type: type, vx: vx, vy: vy, vz: vz, timer: 2.0, owner: owner });
 }
 
+// --- COHETES (Bazooka) ---
+let activeRockets = [];
+const rocketGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.35, 8);
+const rocketMat = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.7, roughness: 0.3 });
+const rocketTipMat = new THREE.MeshStandardMaterial({ color: 0xff2200, emissive: 0x551100 });
+
+function spawnRocket(pos, dir, owner) {
+    const grp = new THREE.Group();
+    const body = new THREE.Mesh(rocketGeo, rocketMat); body.rotation.x = Math.PI / 2; grp.add(body);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 8), rocketTipMat); tip.rotation.x = -Math.PI / 2; tip.position.z = -0.22; grp.add(tip);
+    grp.position.copy(pos);
+    // Orientar cono hacia dirección de vuelo
+    const lookAt = pos.clone().add(dir);
+    grp.lookAt(lookAt);
+    scene.add(grp);
+    const speed = 42;
+    activeRockets.push({
+        mesh: grp,
+        vx: dir.x * speed, vy: dir.y * speed, vz: dir.z * speed,
+        life: 4.0, owner, splashDmg: 180, splashRadius: 5.5
+    });
+}
+
+function detonateExplosion(pos, splashDmg, splashRadius, attacker) {
+    // VFX
+    spawnParticles(pos, 0xffaa00, 25, 8, 0.6);
+    spawnParticles(pos, 'smoke', 12, 2, 1.2);
+    spawnParticles(pos, 0xff2200, 15, 6, 0.5);
+    if (audioReady) {
+        try {
+            const now2 = Tone.now();
+            audioSys.gunNoiseLoud.triggerAttackRelease("4n", now2);
+            audioSys.gunThump.triggerAttackRelease("C0", "4n", now2);
+            audioSys.mechSynth.triggerAttackRelease("8n", now2 + 0.05);
+        } catch(e){}
+    }
+    muzzleFlash(pos);
+    // Daño a enemigos
+    for (let e of enemies) {
+        if (e.dead) continue;
+        const dx = e.x - pos.x, dy = (e.y + 1) - pos.y, dz = e.z - pos.z;
+        const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+        if (dist <= splashRadius) {
+            const fall = 1 - (dist / splashRadius);
+            const dmg = Math.round(splashDmg * fall);
+            if (dmg > 0) {
+                const killed = e.takeDamage(dmg);
+                if (killed && attacker) {
+                    enemies = enemies.filter(x => x.id !== e.id);
+                    enemiesKilled++; attacker.stats.kills++;
+                    attacker.credits += 100 + round * 50;
+                    kfeed(attacker, `💥 BOOM: -${dmg}hp`);
+                    kfeed(attacker, `☠ Eliminado! +${100 + round * 50}cr`);
+                    checkRE();
+                } else if (attacker) {
+                    kfeed(attacker, `💥 BOOM: -${dmg}hp`);
+                }
+            }
+        }
+    }
+    // Daño a jugadores locales (split)
+    [P1, P2].forEach(p => {
+        if (!p || p.dead) return;
+        const dx = p.cam.position.x - pos.x, dy = (p.cam.position.y - 0.8) - pos.y, dz = p.cam.position.z - pos.z;
+        const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+        if (dist <= splashRadius) {
+            const fall = 1 - (dist / splashRadius);
+            const dmg = Math.round(splashDmg * fall);
+            if (dmg > 0) dmgPlayer(p, dmg, (attacker && attacker !== p) ? attacker : null);
+        }
+    });
+}
+
+// --- MINAS ---
+let activeMines = [];
+function placeMine(p) {
+    // Coloca la mina en el suelo justo en frente del jugador
+    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(p.cam.quaternion); forward.y = 0; forward.normalize();
+    const tx = p.cam.position.x + forward.x * 0.8;
+    const tz = p.cam.position.z + forward.z * 0.8;
+    const fy = getFloorY(tx, p.cam.position.y, tz);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x553311, roughness: 0.8, metalness: 0.6 });
+    const grp = new THREE.Group();
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.07, 12), mat); base.position.y = 0.035; grp.add(base);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), new THREE.MeshBasicMaterial({ color: 0xff0000 })); led.position.set(0, 0.085, 0); grp.add(led);
+    grp.position.set(tx, fy + 0.01, tz);
+    scene.add(grp);
+    activeMines.push({ mesh: grp, led, x: tx, y: fy + 0.2, z: tz, owner: p, armTimer: 1.2, blink: 0 });
+    kfeed(p, `🧨 Mina colocada`);
+}
+
+function updateMines(dt) {
+    for (let i = activeMines.length - 1; i >= 0; i--) {
+        const m = activeMines[i];
+        if (m.armTimer > 0) m.armTimer -= dt;
+        m.blink += dt;
+        // Parpadeo del LED
+        if (m.led && m.led.material) m.led.material.color.setHex(Math.sin(m.blink * 6) > 0 ? 0xff2200 : 0x550000);
+        // Detección de pisada
+        if (m.armTimer <= 0) {
+            const trigR = 0.55;
+            let triggered = false;
+            // Jugadores
+            [P1, P2].forEach(p => {
+                if (triggered || !p || p.dead) return;
+                const dx = p.cam.position.x - m.x, dz = p.cam.position.z - m.z;
+                const dy = (p.cam.position.y - PH) - m.y;
+                if (dx*dx + dz*dz < trigR*trigR && Math.abs(dy) < 1.0) triggered = true;
+            });
+            // Enemigos
+            if (!triggered) {
+                for (let e of enemies) {
+                    if (e.dead) continue;
+                    const dx = e.x - m.x, dz = e.z - m.z;
+                    if (dx*dx + dz*dz < trigR*trigR && Math.abs(e.y - m.y) < 1.5) { triggered = true; break; }
+                }
+            }
+            if (triggered) {
+                detonateExplosion(new THREE.Vector3(m.x, m.y, m.z), 140, 3.5, m.owner);
+                scene.remove(m.mesh);
+                activeMines.splice(i, 1);
+            }
+        }
+    }
+}
+
+function updateRockets(dt) {
+    for (let i = activeRockets.length - 1; i >= 0; i--) {
+        const r = activeRockets[i];
+        r.life -= dt;
+        const prevPos = r.mesh.position.clone();
+        r.mesh.position.x += r.vx * dt;
+        r.mesh.position.y += r.vy * dt;
+        r.mesh.position.z += r.vz * dt;
+        // Estela de humo
+        if (Math.random() < 0.7) spawnParticles(r.mesh.position, 'smoke', 1, 0.3, 0.5);
+        // Comprobar colisión con mapa por raycast desde prev a actual
+        const seg = new THREE.Vector3().subVectors(r.mesh.position, prevPos);
+        const segLen = seg.length();
+        let exploded = false;
+        if (segLen > 0.001) {
+            seg.normalize();
+            physRc.far = segLen + 0.1;
+            physRc.set(prevPos, seg);
+            const hits = physRc.intersectObjects(mapMeshes, false);
+            if (hits.length > 0) { 
+                detonateExplosion(hits[0].point, r.splashDmg, r.splashRadius, r.owner);
+                exploded = true;
+            }
+        }
+        // Colisión con enemigos / jugadores (esférica simple)
+        if (!exploded) {
+            for (let e of enemies) {
+                if (e.dead) continue;
+                const dx = e.x - r.mesh.position.x, dy = (e.y + 1) - r.mesh.position.y, dz = e.z - r.mesh.position.z;
+                if (dx*dx + dy*dy + dz*dz < 0.8*0.8) { detonateExplosion(r.mesh.position.clone(), r.splashDmg, r.splashRadius, r.owner); exploded = true; break; }
+            }
+        }
+        if (!exploded && splitActive) {
+            [P1, P2].forEach(p => {
+                if (exploded || !p || p.dead || p === r.owner) return;
+                const dx = p.cam.position.x - r.mesh.position.x, dy = (p.cam.position.y - 0.8) - r.mesh.position.y, dz = p.cam.position.z - r.mesh.position.z;
+                if (dx*dx + dy*dy + dz*dz < 0.7*0.7) { detonateExplosion(r.mesh.position.clone(), r.splashDmg, r.splashRadius, r.owner); exploded = true; }
+            });
+        }
+        if (exploded || r.life <= 0) {
+            if (r.life <= 0 && !exploded) detonateExplosion(r.mesh.position.clone(), r.splashDmg * 0.6, r.splashRadius * 0.7, r.owner);
+            scene.remove(r.mesh);
+            activeRockets.splice(i, 1);
+        }
+    }
+}
+
 function detonateFlashbang(pos) {
     let players = [P1]; if (splitActive) players.push(P2);
     for(let p of players) {
@@ -671,6 +942,18 @@ function buildVM(id) {
   else if (id === 'shotgun') { add(new THREE.BoxGeometry(.06, .065, .44), mWood, [0, .01, -.08]); add(new THREE.CylinderGeometry(.02, .02, .5), mGunMetal, [0, .055, -.12]).rotation.x = Math.PI/2; add(new THREE.BoxGeometry(.05, .055, .1), mWood, [0, .005, .14]); add(new THREE.BoxGeometry(.055, .04, .15), mDarkMetal, [0, .01, -.2]); } 
   else if (id === 'rifle') { add(new THREE.BoxGeometry(.048, .06, .52), mGunMetal, [0, .01, -.08]); add(new THREE.BoxGeometry(.032, .08, .038), mDarkMetal, [0, -.03, -.06]); add(new THREE.BoxGeometry(.036, .048, .14), mWood, [0, .005, .19]); add(new THREE.BoxGeometry(.038, .09, .05), mDarkMetal, [0, -.025, .08]); add(new THREE.CylinderGeometry(.012, .012, .25), mGunMetal, [0, .01, -.38]).rotation.x = Math.PI/2; } 
   else if (id === 'sniper') { add(new THREE.BoxGeometry(.04, .06, .75), mGunMetal, [0, .01, -.15]); add(new THREE.CylinderGeometry(.015, .015, .5), mDarkMetal, [0, .02, -.55]).rotation.x = Math.PI/2; add(new THREE.CylinderGeometry(.025, .025, .2), mDarkMetal, [0, .065, -.08]).rotation.x = Math.PI/2; add(new THREE.BoxGeometry(.03, .08, .04), mDarkMetal, [0, -.03, -.02]); add(new THREE.BoxGeometry(.036, .06, .18), mWood, [0, 0, .25]); }
+  else if (id === 'bazooka') {
+      // Tubo principal grande
+      add(new THREE.CylinderGeometry(.07, .07, .85), mDarkMetal, [0, .015, -.18]).rotation.x = Math.PI/2;
+      // Boca delantera ensanchada
+      add(new THREE.CylinderGeometry(.09, .07, .12), mGunMetal, [0, .015, -.55]).rotation.x = Math.PI/2;
+      // Mira / asa superior
+      add(new THREE.BoxGeometry(.03, .06, .12), mDarkMetal, [0, .085, -.05]);
+      // Empuñadura
+      add(new THREE.BoxGeometry(.04, .12, .06), mDarkMetal, [0, -.07, .04]);
+      // Tapa trasera con escape
+      add(new THREE.CylinderGeometry(.06, .075, .08), mGunMetal, [0, .015, .22]).rotation.x = Math.PI/2;
+  }
   return g;
 }
 
@@ -693,14 +976,17 @@ function makeP(idx, sx, sz, yaw) {
   let composer = null;
   if(!isMobile) {
       composer = new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene, cam));
-      composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.25, 0.4, 0.9));
+      // Bloom intenso desactivado por petición del usuario. Se mantiene un pase muy sutil (strength=0) por si se desea reactivar.
+      const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.0, 0.4, 1.0);
+      bloom.enabled = false; // Sin bloom
+      composer.addPass(bloom);
   }
   
   if (idx === 0) composer1 = composer; else composer2 = composer;
 
   const p = {
-    idx, hp: 100, maxHp: 100, armor: 0, maxArmor: 0, credits: 1000, weapons: ['knife', null], throwables: { flashbang: 0, smoke: 0 }, slot: 0, ammo: { pistol: 12, smg: 20, shotgun: 15, rifle: 30, sniper: 5 }, reloading: false, reloadLeft: 0, lastShot: 0, stats: { kills: 0, deaths: 0, shots: 0, hits: 0, headshots: 0 },
-    yaw, pitch: 0, dead: false, shopOpen: false, cam, model, vmCam: null, vmGroup: null, vmCurrent: null, vy: 0, floorY: 0, isCrouching: false, isAiming: false, recoilPitch: 0, recoilYaw: 0, lastStepTime: 0, spawnProtect: 0.0, hasEnergy: false
+    idx, hp: 100, maxHp: 100, armor: 0, maxArmor: 0, credits: 1000, weapons: ['knife', null, null], throwables: { flashbang: 0, smoke: 0, mine: 0 }, slot: 0, ammo: { pistol: 12, smg: 20, shotgun: 15, rifle: 30, sniper: 5, bazooka: 3 }, reloading: false, reloadLeft: 0, lastShot: 0, stats: { kills: 0, deaths: 0, shots: 0, hits: 0, headshots: 0 },
+    yaw, pitch: 0, dead: false, shopOpen: false, cam, model, vmCam: null, vmGroup: null, vmCurrent: null, vy: 0, floorY: 0, isCrouching: false, isAiming: false, recoilPitch: 0, recoilYaw: 0, lastStepTime: 0, spawnProtect: 0.0, hasEnergy: false, hasKangaroo: false
   };
   setupPlayerVM(p); setVM(p, 'knife'); return p;
 }
@@ -827,9 +1113,10 @@ function respawnPlayer(p) {
 }
 
 function curW(p) { 
-    if (p.slot === 0 || p.slot === 1) { const id = p.weapons[p.slot]; return id ? { ...WDATA[id], id } : null; } 
-    else if (p.slot === 2) { return p.throwables.flashbang > 0 ? { ...WDATA['flashbang'] } : null; } 
-    else if (p.slot === 3) { return p.throwables.smoke > 0 ? { ...WDATA['smoke'] } : null; }
+    if (p.slot === 0 || p.slot === 1 || p.slot === 2) { const id = p.weapons[p.slot]; return id ? { ...WDATA[id], id } : null; } 
+    else if (p.slot === 3) { return p.throwables.flashbang > 0 ? { ...WDATA['flashbang'] } : null; } 
+    else if (p.slot === 4) { return p.throwables.smoke > 0 ? { ...WDATA['smoke'] } : null; }
+    else if (p.slot === 5) { return p.throwables.mine > 0 ? { name: 'MINA', type: 'mine', id: 'mine' } : null; }
     return null;
 }
 
@@ -839,7 +1126,33 @@ function tryShoot(p) {
   const now = performance.now(); 
   
   if (w.type === 'throwable') {
-      if (now - p.lastShot < 1000) return; p.lastShot = now; p.throwables[w.id]--; spawnThrowable(p.cam.position, p.cam.quaternion, w.id, p); switchWep(p, p.weapons[1] ? 1 : 0); return;
+      if (now - p.lastShot < 1000) return; p.lastShot = now; p.throwables[w.id]--; spawnThrowable(p.cam.position, p.cam.quaternion, w.id, p); 
+      // Tras lanzar, vuelve al arma primaria si la tiene
+      switchWep(p, p.weapons[1] ? 1 : 0); return;
+  }
+  if (w.type === 'mine') {
+      if (now - p.lastShot < 800) return; p.lastShot = now;
+      if (p.throwables.mine <= 0) return;
+      placeMine(p);
+      p.throwables.mine--;
+      if (p.throwables.mine <= 0) switchWep(p, p.weapons[1] ? 1 : 0);
+      return;
+  }
+  if (w.type === 'rocket') {
+      if (now - p.lastShot < w.firerate) return;
+      if (p.ammo[w.ammoKey] <= 0) { startReload(p); return; }
+      p.lastShot = now; p.stats.shots++;
+      p.ammo[w.ammoKey]--;
+      playGunSound('shotgun'); // sonido grueso
+      muzzleFlash(p.cam.position);
+      const forward = new THREE.Vector3(0,0,-1).applyQuaternion(p.cam.quaternion);
+      // retroceso fuerte
+      p.recoilPitch += 0.04; p.pitch += p.recoilPitch;
+      // Spawn cohete
+      const startPos = p.cam.position.clone().add(forward.clone().multiplyScalar(0.7));
+      spawnRocket(startPos, forward, p);
+      const xh = document.getElementById('xh' + (p.idx + 1)); xh.classList.add('firing'); setTimeout(() => xh.classList.remove('firing'), 120);
+      return;
   }
 
   if (now - p.lastShot < w.firerate) return;
@@ -961,11 +1274,11 @@ function meleeHit(p, w) {
 
 function startReload(p) { const w = curW(p); if (!w || w.type === 'melee' || w.type === 'throwable' || p.reloading) return; if (p.ammo[w.ammoKey] >= MAX_AMMO[w.ammoKey]) return; p.reloading = true; p.reloadLeft = RELOAD_MS[w.ammoKey] || 1500; document.getElementById('ri' + (p.idx + 1)).style.display = 'block'; playReloadSound(p.reloadLeft); }
 function switchWep(p, s) { 
-    if (s === 1 && !p.weapons[1]) return; if (s === 2 && p.throwables.flashbang <= 0) return; if (s === 3 && p.throwables.smoke <= 0) return;
+    if (s === 1 && !p.weapons[1]) return; if (s === 2 && !p.weapons[2]) return; if (s === 3 && p.throwables.flashbang <= 0) return; if (s === 4 && p.throwables.smoke <= 0) return; if (s === 5 && p.throwables.mine <= 0) return;
     if (p.slot === s) return; p.slot = s; 
     if (p.reloading) { p.reloading = false; document.getElementById('ri' + (p.idx + 1)).style.display = 'none'; } 
-    let idParaVM = 'knife'; if (s === 0) idParaVM = 'knife'; if (s === 1) idParaVM = p.weapons[1]; if (s === 2 || s === 3) idParaVM = 'knife';
-    setVM(p, idParaVM); if (s === 2 || s === 3) { p.vmGroup.visible = false; } else { p.vmGroup.visible = true; }
+    let idParaVM = 'knife'; if (s === 0) idParaVM = 'knife'; if (s === 1) idParaVM = p.weapons[1]; if (s === 2) idParaVM = p.weapons[2]; if (s === 3 || s === 4 || s === 5) idParaVM = 'knife';
+    setVM(p, idParaVM); if (s === 3 || s === 4 || s === 5) { p.vmGroup.visible = false; } else { p.vmGroup.visible = true; }
 }
 
 function muzzleFlash(pos) { muzzleLight.position.copy(pos); muzzleLight.intensity = 3.5; setTimeout(() => muzzleLight.intensity = 0, 55); }
@@ -1043,7 +1356,12 @@ function buildShop(p) {
   ['sw', 'sa'].forEach(id => document.getElementById(id + n).innerHTML = '');
   SHOP_DATA.forEach((item, i) => {
     const div = document.createElement('div'); div.className = 'si'; div.setAttribute('data-idx', i);
-    const owned = item.type === 'weapon' && p.weapons.includes(item.id); const poor = p.credits < item.price;
+    let owned = false;
+    if (item.type === 'weapon') owned = p.weapons.includes(item.id);
+    else if (item.type === 'jumpboost') owned = !!p.hasKangaroo;
+    else if (item.type === 'consumable' && item.id === 'energy') owned = !!p.hasEnergy;
+    else if (item.type === 'armor') owned = (p.maxArmor >= (item.bonus || 0) && p.armor >= (item.bonus || 0));
+    const poor = p.credits < item.price;
     if (owned) { div.classList.add('owned'); } else if (poor) { div.classList.add('poor'); }
     div.innerHTML = `<div class="si-name">${item.name}</div><div class="si-stat">${item.stats}</div><div class="si-price">💰 ${item.price}cr${owned ? ' ✓' : ''}</div>`;
     
@@ -1057,10 +1375,21 @@ function buildShop(p) {
 
 function buyItem(p, item) { 
     if (p.credits < item.price) return; p.credits -= item.price; 
-    if (item.type === 'weapon') { p.weapons[1] = item.id; kfeed(p, `🛒 ${item.name} comprado`); } 
-    else if (item.type === 'armor') { p.armor = item.bonus; p.maxArmor = item.bonus; kfeed(p, `🛡 Chaleco equipado`); } 
+    if (item.type === 'weapon') { 
+        const slotIdx = (item.slot != null) ? item.slot : 1; // bazooka -> slot 2, resto -> slot 1
+        p.weapons[slotIdx] = item.id; 
+        if (item.id === 'bazooka') p.ammo.bazooka = MAX_AMMO.bazooka;
+        kfeed(p, `🛒 ${item.name} comprado`);
+    } 
+    else if (item.type === 'armor') { 
+        p.armor = item.bonus; p.maxArmor = item.bonus; 
+        if (item.id === 'armor100') { p.maxHp = 125; p.hp = Math.min(p.hp + 25, p.maxHp); kfeed(p, `🛡 Chaleco Pesado equipado (+vida)`); }
+        else { kfeed(p, `🛡 Chaleco equipado`); }
+    } 
     else if (item.type === 'grenade') { p.throwables[item.id]++; kfeed(p, `💣 ${item.name} en inventario`); } 
+    else if (item.type === 'mine') { p.throwables.mine = (p.throwables.mine || 0) + 1; kfeed(p, `💣 Mina en inventario`); }
     else if (item.type === 'consumable') { p.hasEnergy = true; document.getElementById('nrg' + (p.idx+1)).style.opacity = 1; kfeed(p, `⚡ Energía Bebida: ¡Sprint Mejorado!`); }
+    else if (item.type === 'jumpboost') { p.hasKangaroo = true; kfeed(p, `🦘 Canguro: salto x2.0`); }
     buildShop(p); 
 }
 
@@ -1097,7 +1426,7 @@ function updateP(p, dt, mx, mz, dyaw, dpitch, isSprinting, jumpPulse) {
   p.vy -= 22 * dt; p.cam.position.y += p.vy * dt;
   
   const targetCamY = p.floorY + pHeight;
-  if (p.cam.position.y <= targetCamY) { p.cam.position.y = targetCamY; p.vy = 0; if (jumpPulse && !p.isCrouching && p.vy === 0) { p.vy = 7.5; } }
+  if (p.cam.position.y <= targetCamY) { p.cam.position.y = targetCamY; p.vy = 0; if (jumpPulse && !p.isCrouching && p.vy === 0) { p.vy = p.hasKangaroo ? 10.6 : 7.5; } }
   if(p.cam.position.y < killZ && !p.dead) { dmgPlayer(p, p.maxHp + 100); kfeed(p, `☠ Cayó al vacío`); }
   p.vmCam.position.copy(p.cam.position);
   
@@ -1234,8 +1563,202 @@ document.addEventListener('click', () => {
     }
 });
 
-document.getElementById('settingsbtn').onclick = () => { document.getElementById('plock').classList.add('gone'); document.getElementById('settings-menu').classList.add('open'); };
+document.getElementById('settingsbtn').onclick = () => { document.getElementById('plock').classList.add('gone'); document.getElementById('settings-menu').classList.add('open'); buildBindPanel(); };
 document.getElementById('close-settings').onclick = () => { document.getElementById('settings-menu').classList.remove('open'); document.getElementById('plock').classList.remove('gone'); };
+
+// === Panel de configuración de controles ===
+const KB_LABELS = [
+    { key: 'up', label: 'Avanzar' }, { key: 'down', label: 'Retroceder' }, { key: 'left', label: 'Izquierda' }, { key: 'right', label: 'Derecha' },
+    { key: 'jump', label: 'Saltar' }, { key: 'sprint', label: 'Sprint' }, { key: 'crouch', label: 'Agacharse' }, { key: 'reload', label: 'Recargar' },
+    { key: 'shoot', label: 'Disparar' }, { key: 'aim', label: 'Apuntar' }, { key: 'interact', label: 'Interactuar' }, { key: 'shop', label: 'Tienda' },
+    { key: 'placeMine', label: 'Colocar Mina' },
+    { key: 'w1', label: 'Slot 1 · Cuchillo' }, { key: 'w2', label: 'Slot 2 · Arma 1' }, { key: 'w3', label: 'Slot 3 · Bazooka' },
+    { key: 'w4', label: 'Slot 4 · Flash' }, { key: 'w5', label: 'Slot 5 · Humo' }, { key: 'w6', label: 'Slot 6 · Mina' },
+];
+const GP_LABELS = [
+    { key: 'shoot', label: 'Disparar' }, { key: 'aim', label: 'Apuntar' },
+    { key: 'jump', label: 'Saltar' }, { key: 'crouch', label: 'Agacharse' },
+    { key: 'reload', label: 'Recargar' }, { key: 'interact', label: 'Interactuar' },
+    { key: 'sprint', label: 'Sprint' }, { key: 'shop', label: 'Tienda' },
+    { key: 'placeMine', label: 'Colocar Mina' },
+    { key: 'w1', label: 'Slot 1 · Cuchillo' }, { key: 'w2', label: 'Slot 2 · Arma 1' }, { key: 'w3', label: 'Slot 3 · Bazooka' },
+    { key: 'w4', label: 'Slot 4 · Flash' }, { key: 'w5', label: 'Slot 5 · Humo' }, { key: 'w6', label: 'Slot 6 · Mina' },
+];
+// Nombres legibles para botones estándar de mando
+const GP_BUTTON_NAMES = ['A','B','X','Y','LB','RB','LT','RT','Back','Start','LS','RS','D-Up','D-Down','D-Left','D-Right','Home'];
+function gpBtnName(idx) { return (idx >= 0 && idx < GP_BUTTON_NAMES.length) ? `${GP_BUTTON_NAMES[idx]} (${idx})` : `Btn ${idx}`; }
+
+// Defaults para reset (clones)
+const DEFAULT_BIND_P1 = JSON.parse(JSON.stringify(BIND_P1));
+const DEFAULT_BIND_GP = JSON.parse(JSON.stringify(BIND_GP));
+
+// Persistencia simple
+function saveBinds() {
+    try {
+        localStorage.setItem('dust2.bind_p1', JSON.stringify(BIND_P1));
+        localStorage.setItem('dust2.bind_gp', JSON.stringify(BIND_GP));
+        localStorage.setItem('dust2.gp_settings', JSON.stringify({ enabled: gamepadEnabled, lookX: GP_LOOK_X, lookY: GP_LOOK_Y, deadzone: GP_DEADZONE }));
+    } catch(e) {}
+}
+function loadBinds() {
+    try {
+        const a = JSON.parse(localStorage.getItem('dust2.bind_p1') || 'null');
+        const b = JSON.parse(localStorage.getItem('dust2.bind_gp') || 'null');
+        const c = JSON.parse(localStorage.getItem('dust2.gp_settings') || 'null');
+        if (a) Object.assign(BIND_P1, a);
+        if (b) Object.assign(BIND_GP, b);
+        if (c) {
+            if (typeof c.enabled === 'boolean') gamepadEnabled = c.enabled;
+            if (typeof c.lookX === 'number') GP_LOOK_X = c.lookX;
+            if (typeof c.lookY === 'number') GP_LOOK_Y = c.lookY;
+            if (typeof c.deadzone === 'number') GP_DEADZONE = c.deadzone;
+        }
+    } catch(e) {}
+}
+loadBinds();
+
+// Conversión amigable de e.code a etiqueta
+function keyLabel(code) {
+    if (!code) return '—';
+    if (code.startsWith('Key')) return code.slice(3);
+    if (code.startsWith('Digit')) return code.slice(5);
+    if (code.startsWith('Mouse')) return 'Ratón ' + code.slice(5);
+    return code.replace(/Left|Right/, m => m === 'Left' ? ' Izq' : ' Der');
+}
+
+let _bindCaptureMode = null; // { type: 'kb'|'gp', key: 'jump', btnEl: HTMLElement }
+let _gpCaptureLastBtns = []; // estados previos al iniciar captura, para detectar rising edge
+
+function startCaptureKB(key, btnEl) {
+    cancelCapture();
+    _bindCaptureMode = { type: 'kb', key, btnEl };
+    btnEl.classList.add('listening');
+    btnEl.textContent = 'Pulsa una tecla...';
+    document.getElementById('bind-status').textContent = 'Pulsa una tecla, click izq/der del ratón, o ESC para cancelar.';
+}
+function startCaptureGP(key, btnEl) {
+    cancelCapture();
+    _bindCaptureMode = { type: 'gp', key, btnEl };
+    btnEl.classList.add('listening');
+    btnEl.textContent = 'Presiona un botón...';
+    document.getElementById('bind-status').textContent = 'Presiona un botón del mando. ESC para cancelar.';
+    // Guarda el estado actual de los botones para detectar la nueva pulsación
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    let gp = null;
+    for (let i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) { gp = pads[i]; break; } }
+    _gpCaptureLastBtns = gp ? gp.buttons.map(b => !!(b && b.pressed)) : [];
+}
+function cancelCapture() {
+    if (_bindCaptureMode && _bindCaptureMode.btnEl) {
+        _bindCaptureMode.btnEl.classList.remove('listening');
+    }
+    _bindCaptureMode = null;
+    document.getElementById('bind-status').textContent = '\u00A0';
+}
+
+function buildBindPanel() {
+    // Tabs
+    document.querySelectorAll('.bind-tab').forEach(t => {
+        t.onclick = () => {
+            document.querySelectorAll('.bind-tab').forEach(x => x.classList.remove('active'));
+            t.classList.add('active');
+            const tab = t.getAttribute('data-tab');
+            document.getElementById('bind-tab-kb').style.display = tab === 'kb' ? '' : 'none';
+            document.getElementById('bind-tab-gp').style.display = tab === 'gp' ? '' : 'none';
+            document.getElementById('bind-tab-gen').style.display = tab === 'gen' ? '' : 'none';
+            cancelCapture();
+        };
+    });
+    // KB grid
+    const kbGrid = document.getElementById('bind-grid-kb'); kbGrid.innerHTML = '';
+    KB_LABELS.forEach(({ key, label }) => {
+        const lbl = document.createElement('div'); lbl.className = 'bind-label'; lbl.textContent = label;
+        const btn = document.createElement('button'); btn.className = 'bind-btn'; btn.textContent = keyLabel(BIND_P1[key]);
+        btn.onclick = () => startCaptureKB(key, btn);
+        const spacer = document.createElement('div'); // placeholder para tercera columna (no usado aquí)
+        kbGrid.appendChild(lbl); kbGrid.appendChild(btn); kbGrid.appendChild(spacer);
+    });
+    // GP grid
+    const gpGrid = document.getElementById('bind-grid-gp'); gpGrid.innerHTML = '';
+    GP_LABELS.forEach(({ key, label }) => {
+        const lbl = document.createElement('div'); lbl.className = 'bind-label'; lbl.textContent = label;
+        const btn = document.createElement('button'); btn.className = 'bind-btn'; btn.textContent = gpBtnName(BIND_GP[key]);
+        btn.onclick = () => startCaptureGP(key, btn);
+        const spacer = document.createElement('div');
+        gpGrid.appendChild(lbl); gpGrid.appendChild(btn); gpGrid.appendChild(spacer);
+    });
+    // Generales
+    const cb = document.getElementById('cb-gp-enabled'); cb.checked = !!gamepadEnabled;
+    cb.onchange = () => { gamepadEnabled = cb.checked; saveBinds(); };
+    const gpx = document.getElementById('gpx-slider'); const gpxVal = document.getElementById('gpx-val');
+    gpx.value = Math.round(GP_LOOK_X * 100); gpxVal.textContent = gpx.value;
+    gpx.oninput = () => { GP_LOOK_X = parseInt(gpx.value, 10) / 100; gpxVal.textContent = gpx.value; saveBinds(); };
+    const gpy = document.getElementById('gpy-slider'); const gpyVal = document.getElementById('gpy-val');
+    gpy.value = Math.round(GP_LOOK_Y * 100); gpyVal.textContent = gpy.value;
+    gpy.oninput = () => { GP_LOOK_Y = parseInt(gpy.value, 10) / 100; gpyVal.textContent = gpy.value; saveBinds(); };
+    const gpdz = document.getElementById('gpdz-slider'); const gpdzVal = document.getElementById('gpdz-val');
+    gpdz.value = Math.round(GP_DEADZONE * 100); gpdzVal.textContent = gpdz.value;
+    gpdz.oninput = () => { GP_DEADZONE = parseInt(gpdz.value, 10) / 100; gpdzVal.textContent = gpdz.value; saveBinds(); };
+}
+document.getElementById('bind-reset').onclick = () => {
+    Object.assign(BIND_P1, DEFAULT_BIND_P1);
+    Object.assign(BIND_GP, DEFAULT_BIND_GP);
+    GP_DEADZONE = 0.18; GP_LOOK_X = 0.085; GP_LOOK_Y = 0.055; gamepadEnabled = true;
+    saveBinds(); buildBindPanel();
+    document.getElementById('bind-status').textContent = 'Restaurado.';
+};
+document.getElementById('bind-save').onclick = () => {
+    saveBinds();
+    document.getElementById('bind-status').textContent = '✓ Guardado';
+    setTimeout(() => document.getElementById('bind-status').textContent = '\u00A0', 1500);
+};
+
+// Captura de teclas y clicks de ratón (para reasignar teclado)
+document.addEventListener('keydown', (e) => {
+    if (!_bindCaptureMode || _bindCaptureMode.type !== 'kb') return;
+    if (e.code === 'Escape') { cancelCapture(); return; }
+    e.preventDefault(); e.stopPropagation();
+    BIND_P1[_bindCaptureMode.key] = e.code;
+    _bindCaptureMode.btnEl.textContent = keyLabel(e.code);
+    cancelCapture();
+    saveBinds();
+}, true);
+document.addEventListener('mousedown', (e) => {
+    if (!_bindCaptureMode || _bindCaptureMode.type !== 'kb') return;
+    // Ignorar el clic que abrió la captura (target es el propio botón)
+    if (e.target && e.target.classList && e.target.classList.contains('bind-btn')) return;
+    e.preventDefault(); e.stopPropagation();
+    const code = 'Mouse' + e.button;
+    BIND_P1[_bindCaptureMode.key] = code;
+    _bindCaptureMode.btnEl.textContent = keyLabel(code);
+    cancelCapture();
+    saveBinds();
+}, true);
+
+// Bucle ligero para captura de botones de mando (cuando el panel está abierto)
+function pollBindCapture() {
+    if (_bindCaptureMode && _bindCaptureMode.type === 'gp') {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        let gp = null;
+        for (let i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) { gp = pads[i]; break; } }
+        if (gp) {
+            for (let i = 0; i < gp.buttons.length; i++) {
+                const now = !!(gp.buttons[i] && gp.buttons[i].pressed);
+                const prev = !!_gpCaptureLastBtns[i];
+                if (now && !prev) {
+                    BIND_GP[_bindCaptureMode.key] = i;
+                    _bindCaptureMode.btnEl.textContent = gpBtnName(i);
+                    cancelCapture();
+                    saveBinds();
+                    break;
+                }
+            }
+            _gpCaptureLastBtns = gp.buttons.map(b => !!(b && b.pressed));
+        }
+    }
+    requestAnimationFrame(pollBindCapture);
+}
+requestAnimationFrame(pollBindCapture);
 
 function toggleSplit() { if(isMobile || isMultiplayer) return; splitActive = !splitActive; document.body.classList.toggle('splitscreen', splitActive); setTimeout(resizeAll, 330); }
 function resizeAll() { const vp1 = document.getElementById('viewport-p1'); const vp2 = document.getElementById('viewport-p2'); chkR(r1, P1.cam, vp1, P1.vmCam, composer1); if (splitActive) { chkR(r2, P2.cam, vp2, P2.vmCam, composer2); } }
@@ -1249,11 +1772,23 @@ function updateHUD(p) {
   const hf = document.getElementById('hpf' + n); hf.style.width = Math.max(0, p.hp / p.maxHp * 100) + '%'; hf.style.background = p.hp > 50 ? '#0f0' : p.hp > 25 ? '#f80' : '#f00';
   document.getElementById('arm' + n).textContent = p.maxArmor ? `${Math.round(p.armor)}/${p.maxArmor}` : '—'; document.getElementById('armf' + n).style.width = (p.maxArmor ? Math.max(0, p.armor / p.maxArmor * 100) : 0) + '%'; 
   document.getElementById('cr' + n).textContent = p.credits;
-  const w = curW(p); document.getElementById('wname' + n).textContent = w ? w.name : '—'; document.getElementById('ammo' + n).textContent = w && w.type !== 'melee' && w.type !== 'throwable' ? p.ammo[w.ammoKey] : (w && w.type === 'throwable' ? p.throwables[w.id] : '∞'); document.getElementById('ammosm' + n).textContent = w && w.type !== 'melee' && w.type !== 'throwable' ? '/ ' + MAX_AMMO[w.ammoKey] : '';
+  const w = curW(p); document.getElementById('wname' + n).textContent = w ? w.name : '—'; 
+  let ammoDisp = '∞'; let ammoSm = '';
+  if (w) {
+      if (w.type === 'ranged' || w.type === 'rocket') { ammoDisp = p.ammo[w.ammoKey]; ammoSm = '/ ' + MAX_AMMO[w.ammoKey]; }
+      else if (w.type === 'throwable') { ammoDisp = p.throwables[w.id]; }
+      else if (w.type === 'mine') { ammoDisp = p.throwables.mine; }
+  }
+  document.getElementById('ammo' + n).textContent = ammoDisp;
+  document.getElementById('ammosm' + n).textContent = ammoSm;
   
   if(!isMobile) {
-      document.getElementById('sl' + n + 'a').className = 'slot' + (p.slot === 0 ? ' on' : ''); document.getElementById('sl' + n + 'b').className = 'slot' + (p.slot === 1 ? ' on' : ''); document.getElementById('sl' + n + 'b').textContent = '2 · ' + (p.weapons[1] ? WDATA[p.weapons[1]].name : '—');
-      document.getElementById('sl' + n + 'c').className = 'slot' + (p.slot === 2 ? ' on' : '') + (p.throwables.flashbang > 0 ? '' : ' empty'); document.getElementById('sl' + n + 'd').className = 'slot' + (p.slot === 3 ? ' on' : '') + (p.throwables.smoke > 0 ? '' : ' empty');
+      const a = document.getElementById('sl' + n + 'a'); a.className = 'slot' + (p.slot === 0 ? ' on' : '');
+      const b = document.getElementById('sl' + n + 'b'); b.className = 'slot' + (p.slot === 1 ? ' on' : '') + (p.weapons[1] ? '' : ' empty'); b.textContent = '2 · ' + (p.weapons[1] ? WDATA[p.weapons[1]].name : '—');
+      const c = document.getElementById('sl' + n + 'c'); c.className = 'slot' + (p.slot === 2 ? ' on' : '') + (p.weapons[2] ? '' : ' empty'); c.textContent = '3 · ' + (p.weapons[2] ? WDATA[p.weapons[2]].name : '—');
+      const d = document.getElementById('sl' + n + 'd'); d.className = 'slot' + (p.slot === 3 ? ' on' : '') + (p.throwables.flashbang > 0 ? '' : ' empty');
+      const e = document.getElementById('sl' + n + 'e'); e.className = 'slot' + (p.slot === 4 ? ' on' : '') + (p.throwables.smoke > 0 ? '' : ' empty');
+      const f = document.getElementById('sl' + n + 'f'); if (f) f.className = 'slot' + (p.slot === 5 ? ' on' : '') + (p.throwables.mine > 0 ? '' : ' empty');
   }
 }
 
@@ -1587,7 +2122,15 @@ gltfLoader.load('https://raw.githubusercontent.com/CristoferCarrasco/shooteria/m
     mapModel.traverse(c => {
         if (c.isMesh) {
             if (!isMobile) { c.receiveShadow = true; c.castShadow = true; }
-            if(c.material) { c.material.side = THREE.DoubleSide; if (c.material.color) { const hsl = { h: 0, s: 0, l: 0 }; c.material.color.getHSL(hsl); c.material.color.setHSL(hsl.h, hsl.s * 0.2, hsl.l); } }
+            if(c.material) { 
+                c.material.side = THREE.DoubleSide; 
+                if (c.material.color) { const hsl = { h: 0, s: 0, l: 0 }; c.material.color.getHSL(hsl); c.material.color.setHSL(hsl.h, hsl.s * 0.2, hsl.l); }
+                // Quitar filtrado anisotrópico intenso (se baja a 1, valor estándar mínimo).
+                ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].forEach(k => {
+                    const tex = c.material[k];
+                    if (tex) { tex.anisotropy = 1; tex.minFilter = THREE.LinearMipMapLinearFilter; tex.needsUpdate = true; }
+                });
+            }
             mapMeshes.push(c);
         }
     });
@@ -1651,10 +2194,22 @@ function loop(ts) {
   if (!gameOver) {
     if (!P1.shopOpen && !P1.dead && (locked || isMobile)) {
       let mx = 0, mz = 0, sprint = false, jump = false;
+      let dyaw = 0, dpitch = 0;
       if (!isMobile) {
           mx = (keys[BIND_P1.right] ? 1 : 0) - (keys[BIND_P1.left] ? 1 : 0); mz = (keys[BIND_P1.up] ? 1 : 0) - (keys[BIND_P1.down] ? 1 : 0);
           sprint = keys[BIND_P1.sprint]; jump = keys[BIND_P1.jump];
           if (mouseDown) { const wp1 = curW(P1); if (wp1 && wp1.auto) tryShoot(P1); }
+          // Mando para P1: superpone movimiento y mira si hay valores. No sobreescribe inputs de teclado.
+          const gp1 = pollGamepadP1();
+          if (gp1.connected) {
+              if (Math.abs(gp1.mx) > 0) mx = gp1.mx;
+              if (Math.abs(gp1.mz) > 0) mz = gp1.mz;
+              dyaw = gp1.dyaw; dpitch = gp1.dpitch;
+              if (gp1.sprint) sprint = true;
+              if (gp1.shoot) { const wp1 = curW(P1); if (wp1) { if (wp1.auto) tryShoot(P1); else if (!P1._gpShootHeld) tryShoot(P1); } P1._gpShootHeld = true; } else { P1._gpShootHeld = false; }
+              if (gp1.aim) P1.isAiming = true; else if (P1._gpAimWasOn) P1.isAiming = false;
+              P1._gpAimWasOn = gp1.aim;
+          }
       } else {
           mx = mJoyDelta.x / 50; mz = -mJoyDelta.y / 50;
           sprint = Math.abs(mz) > 0.8;
@@ -1664,7 +2219,9 @@ function loop(ts) {
       let jumpPulse = false;
       if (keys[BIND_P1.jump] && !P1._jumpWasPressed) jumpPulse = true;
       P1._jumpWasPressed = keys[BIND_P1.jump];
-      updateP(P1, dt, mx, mz, 0, 0, sprint, jumpPulse);
+      // Pulso de salto del mando
+      if (P1._gpJumpPulse) { jumpPulse = true; P1._gpJumpPulse = false; }
+      updateP(P1, dt, mx, mz, dyaw, dpitch, sprint, jumpPulse);
     }
     
     if (isMultiplayer) {
@@ -1686,6 +2243,8 @@ function loop(ts) {
     }
     
     updateVFX(dt);
+    updateRockets(dt);
+    updateMines(dt);
     for (let w of droppedWeapons) if (w.active) w.mesh.rotation.y += dt * 1.5;
   }
 
@@ -1755,6 +2314,69 @@ window.addEventListener('beforeunload', () => {
         }
     }
 });
+
+// Estado previo de pulsos (rising-edge) para los botones del mando.
+const _gpPrev = {};
+function gpPressed(gp, idx) { if (!gp || idx == null || idx < 0 || idx >= gp.buttons.length) return false; return !!(gp.buttons[idx] && gp.buttons[idx].pressed); }
+function gpRising(gp, key, idx) { const now = gpPressed(gp, idx); const prev = !!_gpPrev[key]; _gpPrev[key] = now; return now && !prev; }
+
+// Notificar al jugador cuando se conecta/desconecta un mando
+window.addEventListener('gamepadconnected', (e) => {
+    showToast('🎮 Mando conectado: ' + (e.gamepad && e.gamepad.id ? e.gamepad.id.substring(0, 30) : 'gamepad'), 'ok', 2500);
+    const gpi = document.getElementById('gpi1'); if (gpi) gpi.textContent = '🎮 Mando OK';
+});
+window.addEventListener('gamepaddisconnected', (e) => {
+    showToast('🎮 Mando desconectado', 'err', 2500);
+    const gpi = document.getElementById('gpi1'); if (gpi) gpi.textContent = '';
+});
+
+// Gamepad polling para P1 (usado en singleplayer y splitscreen). 
+// Si splitActive, P1 sigue con teclado/ratón y P2 toma el primer mando.
+// Si NO splitActive, P1 puede usar el primer mando si está conectado.
+function pollGamepadP1() {
+    if (splitActive || isMobile || !gamepadEnabled) return { connected: false, mx:0, mz:0, dyaw:0, dpitch:0, sprint:false, shoot:false, aim:false };
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    let gp = null;
+    for (let i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) { gp = pads[i]; break; } }
+    if (!gp) return { connected: false, mx:0, mz:0, dyaw:0, dpitch:0, sprint:false, shoot:false, aim:false };
+    
+    const dz = GP_DEADZONE;
+    let mx = Math.abs(gp.axes[0]) > dz ? gp.axes[0] : 0;
+    let mz = Math.abs(gp.axes[1]) > dz ? -gp.axes[1] : 0;
+    let dyaw = Math.abs(gp.axes[2]) > dz ? gp.axes[2] * GP_LOOK_X : 0;
+    let dpitch = Math.abs(gp.axes[3]) > dz ? gp.axes[3] * GP_LOOK_Y : 0;
+    
+    // Acciones tipo "hold"
+    const shoot = gpPressed(gp, BIND_GP.shoot);
+    const aim = gpPressed(gp, BIND_GP.aim);
+    const sprint = gpPressed(gp, BIND_GP.sprint);
+    
+    // Acciones tipo "rising edge" (pulso único)
+    if (gpRising(gp, 'p1_jump', BIND_GP.jump)) P1._gpJumpPulse = true;
+    if (gpRising(gp, 'p1_reload', BIND_GP.reload)) startReload(P1);
+    if (gpRising(gp, 'p1_crouch', BIND_GP.crouch)) {
+        P1.isCrouching = !P1.isCrouching;
+    }
+    if (gpRising(gp, 'p1_shop', BIND_GP.shop)) {
+        if (P1.shopOpen) closeShop(P1); else openShop(P1);
+    }
+    if (gpRising(gp, 'p1_w1', BIND_GP.w1)) switchWep(P1, 0);
+    if (gpRising(gp, 'p1_w2', BIND_GP.w2)) switchWep(P1, 1);
+    if (gpRising(gp, 'p1_w3', BIND_GP.w3)) switchWep(P1, 2);
+    if (gpRising(gp, 'p1_w4', BIND_GP.w4)) switchWep(P1, 3);
+    if (gpRising(gp, 'p1_w5', BIND_GP.w5)) switchWep(P1, 4);
+    if (gpRising(gp, 'p1_w6', BIND_GP.w6)) switchWep(P1, 5);
+    if (gpRising(gp, 'p1_mine', BIND_GP.placeMine)) {
+        // Acceso rápido a slot mina
+        if ((P1.throwables.mine || 0) > 0) { switchWep(P1, 5); tryShoot(P1); }
+    }
+    if (gpRising(gp, 'p1_interact', BIND_GP.interact)) {
+        // Simular tecla de interacción durante un frame
+        keys[BIND_P1.interact] = true; setTimeout(() => keys[BIND_P1.interact] = false, 80);
+    }
+    
+    return { connected: true, mx, mz, dyaw, dpitch, sprint, shoot, aim };
+}
 
 // Gamepad polling para P2
 function pollGamepad() {
